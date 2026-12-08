@@ -1,0 +1,30 @@
+TROVA IMMAGINI DUPLICATE - per Windows 10 / 11
+==============================================
+
+COME CREARE IL PROGRAMMA (una volta sola)
+1. Estrai la cartella in un punto qualsiasi (es. Documenti\TrovaDuplicati).
+2. Fai doppio clic su build.bat.
+3. Dopo pochi secondi compare TrovaDuplicati.exe nella stessa cartella.
+   Non serve installare nulla: usa il compilatore .NET gia' presente in Windows.
+   (Il messaggio "supports up to C# 5" che puo' apparire e' normale.)
+
+COME SI USA
+1. "Aggiungi cartella..." (o trascina le cartelle nell'elenco). Puoi aggiungerne piu' di una.
+2. Scegli la modalita':
+   - Duplicati identici: file con contenuto byte per byte uguale (veloce, nessun falso positivo).
+   - Anche immagini simili: trova la stessa foto ridimensionata, ricompressa o salvata
+     in un altro formato. La "Tolleranza" regola quanto devono somigliarsi (consigliato 4-8).
+3. Premi "Cerca duplicati". I risultati sono divisi in gruppi.
+4. Clicca un file per vederne l'anteprima a destra.
+5. Spunta i file da eliminare, oppure scegli una regola in "In ogni gruppo mantieni"
+   e premi "Seleziona le copie" per spuntare automaticamente tutto tranne un file per gruppo.
+   Tasto destro su un file -> "Mantieni solo questo" per decidere tu quale tenere.
+6. "Sposta selezionati nel Cestino". I file NON vengono cancellati definitivamente:
+   li puoi recuperare dal Cestino di Windows.
+
+NOTE
+- Formati: JPG, PNG, BMP, GIF, TIFF, ICO, WEBP, HEIC, AVIF.
+  WEBP/HEIC/AVIF vengono confrontati solo in modalita' "identici" e senza anteprima interna
+  (puoi aprirli con "Apri immagine").
+- Se ti avvisa che in un gruppo hai selezionato tutte le copie, nessun file di quel gruppo resterebbe.
+- I file su unita' di rete potrebbero essere eliminati definitivamente (Windows non usa il Cestino in rete).
