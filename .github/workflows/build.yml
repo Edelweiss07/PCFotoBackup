@@ -1,0 +1,39 @@
+name: Compila TrovaDuplicati.exe
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compila con csc di .NET Framework 4
+        shell: cmd
+        run: |
+          set "CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /platform:anycpu /out:TrovaDuplicati.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.VisualBasic.dll TrovaDuplicati.cs
+
+      - name: Carica l'exe come artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrovaDuplicati
+          path: |
+            TrovaDuplicati.exe
+            LEGGIMI.txt
+
+      - name: Pubblica nella release "ultima-versione"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ultima-versione --yes --cleanup-tag || true
+          gh release create ultima-versione TrovaDuplicati.exe LEGGIMI.txt \
+            --title "TrovaDuplicati (ultima versione)" \
+            --notes "Compilato automaticamente dal commit ${GITHUB_SHA::7}." \
+            --target "$GITHUB_SHA"
