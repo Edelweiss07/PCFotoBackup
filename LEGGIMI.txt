@@ -34,6 +34,30 @@ BACKUP (scheda "Backup")
    "Salva lista con nome..." la salva in un file a tua scelta (es. su una chiavetta),
    "Apri lista..." carica una lista salvata in precedenza.
 
+BACKUP DAL TELEFONO (o verso il telefono)
+- Collega il telefono con il cavo USB, sbloccalo e scegli "Trasferimento file"
+  (su iPhone tocca "Consenti" quando chiede di fidarsi del computer).
+- In "Aggiungi coppia...", premi "Sfoglia..." e apri "Questo PC" > nome del telefono,
+  poi scegli la cartella (di solito ...\DCIM\Camera per le foto).
+  Il percorso appare come in Esplora file, es. "Questo PC\Galaxy S21\Memoria interna condivisa\DCIM".
+  Il telefono puo' essere sia l'origine sia la destinazione.
+- Con il telefono un file e' considerato gia' copiato se ha lo stesso nome e la stessa
+  dimensione (la data spesso non viene conservata dal telefono).
+- Su iPhone conviene impostare Impostazioni > Foto > "Trasferisci su Mac o PC" = "Mantieni originali",
+  altrimenti le foto vengono convertite durante la copia e risultano sempre "diverse".
+- Il telefono deve restare collegato e sbloccato durante il backup.
+
+CONFRONTA CARTELLE
+Seleziona una coppia e premi "Confronta cartelle...". Si apre un elenco di tutti i file
+con il loro stato, evidenziato a colori:
+   verde      = Uguale (presente in entrambe, stessa dimensione e data)
+   arancione  = Diverso (stesso nome ma contenuto/data diversi)
+   azzurro    = Solo in origine (non ancora copiato)
+   rosso      = Solo in destinazione (es. foto cancellate dal telefono dopo il backup)
+Puoi filtrare per stato, cercare per nome, ordinare cliccando sulle colonne,
+esportare l'elenco per Excel e, con "Copia nella destinazione i file mancanti e diversi",
+avviare subito il backup di quella coppia. Doppio clic su un file del PC per aprirlo in Esplora file.
+
 NOTE
 - Formati: JPG, PNG, BMP, GIF, TIFF, ICO, WEBP, HEIC, AVIF.
   WEBP/HEIC/AVIF vengono confrontati solo in modalita' "identici" e senza anteprima interna
