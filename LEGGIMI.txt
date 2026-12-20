@@ -22,6 +22,18 @@ COME SI USA
 6. "Sposta selezionati nel Cestino". I file NON vengono cancellati definitivamente:
    li puoi recuperare dal Cestino di Windows.
 
+BACKUP (scheda "Backup")
+1. "Aggiungi coppia...": scegli la cartella di origine (da copiare) e la cartella di
+   destinazione (dove salvare la copia). Puoi aggiungere tutte le coppie che vuoi.
+   Doppio clic su una coppia (o "Modifica...") per cambiarla.
+2. Spunta le coppie da includere e premi "Esegui backup".
+   Vengono copiati solo i file nuovi o modificati, mantenendo le sottocartelle.
+   Nella destinazione non viene mai cancellato nulla.
+3. La lista si salva da sola e viene ricaricata al prossimo avvio
+   (in %APPDATA%\PCFotoBackup\lista-backup.txt).
+   "Salva lista con nome..." la salva in un file a tua scelta (es. su una chiavetta),
+   "Apri lista..." carica una lista salvata in precedenza.
+
 NOTE
 - Formati: JPG, PNG, BMP, GIF, TIFF, ICO, WEBP, HEIC, AVIF.
   WEBP/HEIC/AVIF vengono confrontati solo in modalita' "identici" e senza anteprima interna

@@ -377,6 +377,8 @@ namespace TrovaDuplicati
         ToolStripStatusLabel lblStatus;
         ToolStripProgressBar progress;
         BackgroundWorker worker;
+        TabControl tabs;
+        BackupPanel backupPanel;
 
         List<List<ImageEntry>> groups = new List<List<ImageEntry>>();
         bool bulkUpdate;
@@ -389,7 +391,7 @@ namespace TrovaDuplicati
             SuspendLayout();
             AutoScaleMode = AutoScaleMode.None;
             Font = new Font("Segoe UI", 9F);
-            Text = "Trova Immagini Duplicate";
+            Text = "PCFotoBackup - Duplicati e Backup";
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(S(1150), S(740));
             MinimumSize = new Size(S(820), S(560));
@@ -414,7 +416,21 @@ namespace TrovaDuplicati
                 }
                 catch { }
             };
-            FormClosing += delegate { if (worker.IsBusy) worker.CancelAsync(); ClearPreview(); };
+            FormClosing += delegate(object s, FormClosingEventArgs e)
+            {
+                if (backupPanel.IsBusy)
+                {
+                    if (MessageBox.Show(this, "Un backup è in corso. Vuoi interromperlo e chiudere?", Text,
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    {
+                        e.Cancel = true;
+                        return;
+                    }
+                    backupPanel.Cancel();
+                }
+                if (worker.IsBusy) worker.CancelAsync();
+                ClearPreview();
+            };
 
             ResumeLayout(true);
             UpdateSelectionInfo();
@@ -645,11 +661,26 @@ namespace TrovaDuplicati
             status.Items.Add(progress);
 
             // Ordine di aggiunta: il controllo Fill per primo, i bordi esterni per ultimi
-            Controls.Add(split);
-            Controls.Add(actions);
-            Controls.Add(opts);
-            Controls.Add(grpFolders);
-            Controls.Add(status);
+            TabPage tabDup = new TabPage("Trova duplicati");
+            tabDup.UseVisualStyleBackColor = true;
+            tabDup.Controls.Add(split);
+            tabDup.Controls.Add(actions);
+            tabDup.Controls.Add(opts);
+            tabDup.Controls.Add(grpFolders);
+            tabDup.Controls.Add(status);
+
+            TabPage tabBackup = new TabPage("Backup");
+            tabBackup.UseVisualStyleBackColor = true;
+            tabBackup.Padding = new Padding(S(4));
+            backupPanel = new BackupPanel(S);
+            tabBackup.Controls.Add(backupPanel);
+
+            tabs = new TabControl();
+            tabs.Dock = DockStyle.Fill;
+            tabs.Padding = new Point(S(12), S(5));
+            tabs.TabPages.Add(tabDup);
+            tabs.TabPages.Add(tabBackup);
+            Controls.Add(tabs);
         }
 
         // ---------------- Cartelle ----------------

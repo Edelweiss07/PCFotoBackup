@@ -13,7 +13,7 @@ echo Compilazione in corso...
 "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /platform:anycpu ^
   /out:TrovaDuplicati.exe ^
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.VisualBasic.dll ^
-  TrovaDuplicati.cs
+  TrovaDuplicati.cs Backup.cs
 if errorlevel 1 (
   echo.
   echo *** Compilazione NON riuscita. Controlla i messaggi sopra. ***
